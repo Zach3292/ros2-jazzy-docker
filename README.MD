@@ -39,9 +39,9 @@ gedit ~/.bashrc
 - At the bottom of the file, copy:
 ```
 # Additions
-alias racecar-build='xhost +local:docker && cd ~/ros2_ws/src/JazzyDocker && docker compose build'
-alias racecar-up='cd ~/ros2_ws/src/JazzyDocker && docker compose up -d && xhost +local:docker'
-alias racecar-down='cd ~/ros2_ws/src/JazzyDocker && docker compose down'
+alias racecar-build='xhost +local:docker && cd ~/ros2_ws/src/ros2-jazzy-docker && docker compose build'
+alias racecar-up='cd ~/ros2_ws/src/ros2-jazzy-docker && docker compose up -d && xhost +local:docker'
+alias racecar-down='cd ~/ros2_ws/src/ros2-jazzy-docker && docker compose down'
 alias racecar-bash='docker exec -it racecar bash'
 alias racecar-nuke='docker system prune -a --volumes'
 alias racecar-space='docker system df'
