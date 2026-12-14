@@ -1,4 +1,82 @@
-# Cloning the repo
+# ROS 2 Jazzy Docker Setup
+
+This repository provides a ROS 2 Jazzy Docker environment for Ubuntu (build locally) and Windows (run pre-built image via Docker Desktop).
+
+---
+
+# Option 1: Windows (Docker Desktop + WSL 2 — No Build Required)
+
+Use this option if you want to download the pre-built image from Docker Hub and run it on Windows 11 (or updated Windows 10) with GUI support and **no extra X-server software**.
+
+### 1. Prerequisites
+1. Install **Docker Desktop for Windows** (with the **WSL 2** backend enabled) and enable WSL integration for your WSL distro (**Settings → Resources → WSL Integration**).
+2. In Docker Desktop, go to **Settings → Resources → Network** and enable **Enable host networking** (required for host Wi-Fi / ROS 2 network access).
+
+### 2. Run and Stop with Docker Compose (WSL 2 Terminal)
+1. Open your **WSL 2 terminal** (e.g., Ubuntu from the Start Menu) and create `~/ros2_ws/docker-compose.yml`:
+   ```yaml
+   services:
+     racecar:
+       image: zach3292/ros2-jazzy-docker-racecar:latest
+       container_name: racecar
+       network_mode: host
+       environment:
+         - DISPLAY=${DISPLAY}
+       volumes:
+         - ~/ros2_ws/src:/ros2_ws/src:rw
+         - /mnt/wslg/.X11-unix:/tmp/.X11-unix:rw
+       stdin_open: true
+       tty: true
+       working_dir: /ros2_ws
+   ```
+2. In your WSL 2 terminal, inside `~/ros2_ws`:
+   - **Start:**
+     ```bash
+     docker compose up -d
+     ```
+   - **Open a terminal inside the container:**
+     ```bash
+     docker exec -it racecar bash
+     ```
+   - **Build your ROS 2 workspace (inside the container):**
+     ```bash
+     b
+     ```
+   - **Stop:**
+     ```bash
+     docker compose down
+     ```
+
+### 3. Using a USB Controller on Windows (Optional)
+Windows does not pass USB devices into Docker automatically. If you want to use a USB game controller / joystick:
+
+1. **Install `usbipd-win`** (one-time setup) in PowerShell:
+   ```powershell
+   winget install --interactive --exact dorssel.usbipd-win
+   ```
+2. **Plug in your USB controller**, then list USB devices in PowerShell:
+   ```powershell
+   usbipd list
+   ```
+   Find your controller and note its **BUSID** (for example, `1-4`).
+3. **Share the device** (one-time per device, run PowerShell **as Administrator**):
+   ```powershell
+   usbipd bind --busid <BUSID>
+   ```
+4. **Attach it to WSL / Docker** (use `--auto-attach` so it automatically reconnects whenever you plug it in):
+   ```powershell
+   usbipd attach --wsl --auto-attach --busid <BUSID>
+   ```
+5. Inside the container, verify it is detected:
+   ```bash
+   ls /dev/input/js*
+   ```
+
+---
+
+# Option 2: Ubuntu (Build Locally)
+
+## Cloning the repo
 
 You need to clone the repo inside your ros2 workspace at ~/ros2_ws/src
 

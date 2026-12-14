@@ -79,8 +79,15 @@ RUN sed -i 's/#force_color_prompt=yes/force_color_prompt=yes/' ~/.bashrc && \
     sed -i '/if \[ "$color_prompt" = yes \]; then/,/else/ s/\[01;32m\\\]/[01;35m\\]/; /if \[ "$color_prompt" = yes \]; then/,/else/ s/\[01;34m\\\]/[01;36m\\]/' ~/.bashrc
 
 # -----------------------------
-# Setup entrypoint
+# Setup environment & entrypoint
 # -----------------------------
-ENTRYPOINT ["/ros2_ws/src/ros2-jazzy-docker/entrypoint.sh"]
+ENV ROS_DOMAIN_ID=1
+ENV MPLBACKEND=TkAgg
+WORKDIR /ros2_ws
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
 CMD ["bash"]
 
