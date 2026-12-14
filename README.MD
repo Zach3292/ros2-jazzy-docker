@@ -9,8 +9,8 @@ This repository provides a ROS 2 Jazzy Docker environment for Ubuntu (build loca
 Use this option if you want to download the pre-built image from Docker Hub and run it on Windows 11 (or updated Windows 10) with GUI support and **no extra X-server software**.
 
 ### 1. Prerequisites
-1. Install **Docker Desktop for Windows** (with the **WSL 2** backend enabled) and enable WSL integration for your WSL distro (**Settings → Resources → WSL Integration**).
-2. In Docker Desktop, go to **Settings → Resources → Network** and enable **Enable host networking** (required for host Wi-Fi / ROS 2 network access).
+1. Install **Docker Desktop for Windows** (with the **WSL 2** backend enabled) and enable WSL integration for your WSL distro (**Settings → Network → WSL Integration**).
+2. In Docker Desktop, go to **Settings → Network** and enable **Enable host networking** (required for host Wi-Fi / ROS 2 network access).
 
 ### 2. Run and Stop with Docker Compose (WSL 2 Terminal)
 1. Open your **WSL 2 terminal** (e.g., Ubuntu from the Start Menu) and create `~/ros2_ws/docker-compose.yml`:
